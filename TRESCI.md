@@ -167,7 +167,7 @@ Próby zapisują się w `stan.kartkowki[id]` (synchronizowane do `lingoza-dane`)
 - `ile` (opcjonalnie): ile pozycji bloku losować na rundę; domyślnie wszystkie.
 - `zawsze` (opcjonalnie): id pozycji, które są w każdej rundzie (np. słowa z błędów na sprawdzianie); reszta losowana do `ile`.
 - `film` (opcjonalnie): id filmu z wyjaśnieniem z `js/filmy.js` — pokazuje się przed ćwiczeniami bloku (animacja rysowana kodem
-  + polska lektorka Kinga + zdania EN Alice). Nowy film = nowy wpis w `FILMY` (sceny → kroki `{ rob, mow, en }`, opis na górze pliku);
+  + zabawny polski lektor `lektor` + zdania EN Alice; bez słów o sprawdzianie, kartkówce, poprawie). Nowy film = nowy wpis w `FILMY` (sceny → kroki `{ rob, mow, en }`, opis na górze pliku);
   w `mow` bez angielskich słów, angielskie zawsze w `en`. `nagraj` nagrywa też filmy.
 - `obrazek-wpisz`: „Podpisz obrazek” jak na sprawdzianie — ilustracja, pierwsza i ostatnia litera, liczba kratek; literówka = błąd.
   Wymaga `ilustracja` (albo `obraz`).

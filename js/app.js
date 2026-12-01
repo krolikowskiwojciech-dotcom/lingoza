@@ -309,7 +309,7 @@ async function ekranNauka() {
       h('span', { class: 'cta-txt' }, h('b', {}, dzis >= cel ? 'Ćwicz dalej' : 'Zacznij lekcję'), h('small', {}, opisCta)),
       h('span', { class: 'cta-strzalka' }, '→')),
     wymowaStart,
-    kartkowki.length ? [h('h2', { class: 'sekcja' }, 'Przed kartkówką'), h('div', { class: 'lista-pakietow kartkowki' }, kartkowki.map(kartaKartkowki))] : null,
+    kartkowki.length ? [h('h2', { class: 'sekcja' }, 'Do przećwiczenia'), h('div', { class: 'lista-pakietow kartkowki' }, kartkowki.map(kartaKartkowki))] : null,
     tabs, lista);
   await pokazZakladke();
   dopasujStos(lista);
@@ -689,7 +689,7 @@ async function ekranKartkowka(id) {
         ost ? h('span', {}, 'ostatnio ', h('b', {}, `${ost.dobrze}/${ost.ile}`)) : null,
         proby.length > 1 ? h('span', {}, h('b', {}, proby.length), ' prób') : null)),
     h('button', { class: 'cta', type: 'button', onclick: () => startKartkowki(id) },
-      h('span', { class: 'cta-txt' }, h('b', {}, `Zaczynam ${meta.nazwa === 'poprawa' ? 'całą poprawę' : 'całą kartkówkę'}`),
+      h('span', { class: 'cta-txt' }, h('b', {}, meta.nazwa === 'trening' ? 'Zaczynamy trening!' : 'Zaczynam całą kartkówkę'),
         h('small', {}, pk.bloki.some((b) => b.film) ? 'blok po bloku: najpierw film, potem ćwiczenia' : 'blok po bloku, z wyjaśnieniami')),
       h('span', { class: 'cta-strzalka' }, '→')),
     h('h2', { class: 'sekcja' }, 'Bloki — możesz przećwiczyć jeden'),

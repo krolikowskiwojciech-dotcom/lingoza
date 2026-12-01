@@ -82,7 +82,7 @@ export async function uruchomKartkowke({ stan, info, id, bloki: wybraneBloki, ty
   };
 
   zamknij.onclick = async () => {
-    if (!(await potwierdz({ tytul: 'Przerwać kartkówkę?', tekst: 'Wynik zapisze się jako przerwany. Możesz go i tak wysłać.', tak: 'Przerwij', nie: 'Ćwiczę dalej', poza: 'serce' }))) return;
+    if (!(await potwierdz({ tytul: 'Przerwać ćwiczenia?', tekst: 'Wynik zapisze się jako przerwany. Możesz go i tak wysłać.', tak: 'Przerwij', nie: 'Ćwiczę dalej', poza: 'serce' }))) return;
     przerwano = true;
     zatrzymajFilm();
     podsumowanie(true);
@@ -168,7 +168,7 @@ export async function uruchomKartkowke({ stan, info, id, bloki: wybraneBloki, ty
     tytulEl.textContent = '';
     pasek.style.width = '100%';
     pole.append(h('div', { class: 'podsum' },
-      h('div', { class: 'kat-etykieta' }, przerwane ? 'Przerwane' : 'Kartkówka zrobiona'),
+      h('div', { class: 'kat-etykieta' }, przerwane ? 'Przerwane' : 'Gotowe!'),
       h('h2', { class: 'serif' }, pk.tytul),
       pokazGwiazdki(g, 'duze'),
       h('div', { class: 'podsum-kafle' },

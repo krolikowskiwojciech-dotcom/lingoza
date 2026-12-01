@@ -8,7 +8,7 @@ import { h, wyczysc } from './dom.js';
 import { graj, stop } from './audio.js';
 import { ik } from './grafiki.js';
 import { dzwiek } from './dzwieki.js';
-import { FILMY, GLOS_FILMU, GLOS_EN, czasFilmu } from './filmy.js';
+import { FILMY, GLOS_FILMU, GLOS_EN, TEMPO_FILMU, czasFilmu } from './filmy.js';
 
 export const W = 400;
 export const H = 300;
@@ -253,6 +253,7 @@ export function odtwarzacz(id, { poKoncu } = {}) {
   const ustawGraj = (g) => { gra = g; btnGraj.replaceChildren(ik(g ? 'pauza' : 'graj')); btnGraj.setAttribute('aria-label', g ? 'Pauza' : 'Odtwórz'); kontener.classList.toggle('gra', g); };
   const odswiezKropki = () => [...kropki.children].forEach((k, i) => { k.classList.toggle('akt', i === nr); k.classList.toggle('byla', i < nr); });
   const pokazNapis = (pl, en) => {
+    pl = (pl || '').replace(/\[[^\]]*\]\s*/g, ''); // znaczniki nastroju lektora ([excited]) tylko w nagraniu
     napis.replaceChildren(...(pl ? [h('span', { class: 'f-napis-pl' }, pl)] : []), ...(en ? [h('span', { class: 'f-napis-en serif' }, en)] : []));
   };
 
@@ -282,7 +283,7 @@ export function odtwarzacz(id, { poKoncu } = {}) {
     for (const k of sc.kroki) {
       if (koniecGry()) return;
       const ruch = Promise.resolve().then(() => k.rob?.(s)).catch(() => {});
-      if (k.mow) { pokazNapis(k.mow, ''); await Promise.all([graj(k.mow, GLOS_FILMU, 1), czekaj(k.min || 400)]); }
+      if (k.mow) { pokazNapis(k.mow, ''); await Promise.all([graj(k.mow, GLOS_FILMU, TEMPO_FILMU), czekaj(k.min || 400)]); }
       else if (k.min) await czekaj(k.min);
       if (koniecGry()) return;
       for (const e of [].concat(k.en || [])) {

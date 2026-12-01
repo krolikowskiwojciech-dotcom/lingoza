@@ -3,9 +3,9 @@
  "rodzaj": "kartkowka",
  "kategoria": "poza",
  "dzial": "szkola",
- "nazwa": "poprawa",
- "tytul": "Poprawa sprawdzianu: Unit 2",
- "opis": "Ubrania, this/that/these/those, pytania z am/is/are, krótkie odpowiedzi i pytania o ciebie. Każdy temat najpierw na krótkim filmie.",
+ "nazwa": "trening",
+ "tytul": "Unit 2 na luzie",
+ "opis": "Ubrania, this/that/these/those, pytania z am/is/are, krótkie odpowiedzi i pytania o ciebie. Każdy temat zaczyna się od zabawnego filmiku.",
  "emoji": "📝",
  "ikona": "grafiki/cwiczenia/pisanie.webp",
  "kolor": "rozowy",
@@ -21,7 +21,7 @@
   {
    "id": "ubrania",
    "tytul": "Ubrania: pisownia",
-   "polecenie": "Najpierw film. Potem podpisz obrazki — jak na sprawdzianie liczy się każda litera.",
+   "polecenie": "Najpierw filmik, potem podpisujesz obrazki. Każda literka się liczy — łap psotników!",
    "film": "u2-ubrania",
    "cwiczenia": [
     "obrazek-wpisz"
@@ -55,7 +55,7 @@
   {
    "id": "this-that",
    "tytul": "This, that, these, those",
-   "polecenie": "Krótka strzałka = blisko, długa = daleko. Patrz też, czy rzecz jest jedna, czy jest ich kilka.",
+   "polecenie": "Krótka strzałka = blisko, długa = daleko. I patrz, czy rzecz jest jedna, czy jest ich kilka.",
    "film": "u2-this-that",
    "cwiczenia": [
     "gram-wybor",
@@ -86,7 +86,7 @@
   {
    "id": "pytania",
    "tytul": "Pytania z am, is, are",
-   "polecenie": "Osoba jest w nawiasie. W lukę wpisz czasownik i osobę.",
+   "polecenie": "Osoba schowała się w nawiasie. Wpisz czasownik i osobę.",
    "film": "u2-pytania",
    "cwiczenia": [
     "gram-wpisz",
@@ -117,7 +117,7 @@
   {
    "id": "odpowiedzi",
    "tytul": "Krótkie odpowiedzi",
-   "polecenie": "Odpowiedz krótko: osoba i czasownik. Przy „tak” bez skrótu.",
+   "polecenie": "Odpowiadaj krótko: osoba i czasownik. Przy „tak” bez skrótu.",
    "film": "u2-odpowiedzi",
    "cwiczenia": [
     "gram-wpisz",
@@ -147,7 +147,7 @@
   {
    "id": "o-sobie",
    "tytul": "Pytania o ciebie",
-   "polecenie": "Uzupełnij rozmowę: What, Where, Who, How old, name, years.",
+   "polecenie": "Dokończ rozmowę: What, Where, Who, How old, name, years.",
    "film": "u2-o-sobie",
    "cwiczenia": [
     "gram-wybor",

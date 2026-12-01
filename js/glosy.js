@@ -11,8 +11,9 @@ export const GLOSY = {
     george: { id: 'JBFqnCBsd6RMkjVDRZzb', opis: 'George, brytyjski, mężczyzna' },
     sarah: { id: 'EXAVITQu4vr4xnSDxMaL', opis: 'Sarah, amerykański, kobieta' },
     brian: { id: 'nPczCjzI2devNBz1zQrb', opis: 'Brian, amerykański, mężczyzna' },
-    // polska lektorka filmów z wyjaśnieniem (js/filmy.js); nagrywana z language_code „pl”
-    kinga: { id: 'hq1SDzCP9HutY7Ea9PAW', opis: 'Kinga, polski lektor filmów z wyjaśnieniem', jezyk: 'pl' },
+    // zabawny polski lektor filmów z wyjaśnieniem (js/filmy.js), styl TikTok; nagrywany z language_code „pl”
+    // (Wojtek 2026-12-01: spokojna Kinga „beznadziejna” — wybrał głos z czterech próbek)
+    lektor: { id: 'H0Es1EyjnIrTdY0BEF0V', opis: 'Maciek, młody polski lektor w stylu TikTok', jezyk: 'pl' },
   },
 };
 

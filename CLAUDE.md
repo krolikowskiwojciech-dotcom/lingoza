@@ -56,7 +56,8 @@ Wyniki dzieci: `stan.kartkowki` w `lingoza-dane/profile/<id>.json` — sprawdź 
 
 **Poprawa sprawdzianu / „wytłumacz jej to”** (Wojtek 2026-12-01): kartkówka w zakładce **Kartkówki** (u dzieci obok Lekcji, Gramatyki
 i Poza szkołą), blok = typ zadania ze sprawdzianu, a przed blokiem **film z wyjaśnieniem** (`film` w bloku, scenariusze w `js/filmy.js`,
-odtwarzacz `js/film.js`): krótko, po kolei, animacja rysowana kodem, polska lektorka (`kinga`) + zdania EN (`alice`). Pozycje z błędów
+odtwarzacz `js/film.js`): krótko, po kolei, animacja rysowana kodem, zabawny lektor w stylu TikToka (`lektor`) + zdania EN (`alice`).
+Nigdy nie mówimy o sprawdzianie, kartkówce ani poprawie (zasada w `~/CLAUDE.md`) — „zagadka”, „tryb detektywa”, nie „zadanie ze sprawdzianu”. Pozycje z błędów
 w `zawsze`. Nagrywanie tylko swojego: `node narzedzia/lingoza.mjs nagraj --tak --tylko <id-kartkówki>,filmy`.
 Wzór: `tresci/en/pakiety/kartkowka-2026-12-01-aniela-poprawa-u2.json`.
 

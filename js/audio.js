@@ -55,7 +55,7 @@ export function stop() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
 
-const AKCENT = { alice: 'en-GB', george: 'en-GB', sarah: 'en-US', brian: 'en-US', kinga: 'pl-PL' };
+const AKCENT = { alice: 'en-GB', george: 'en-GB', sarah: 'en-US', brian: 'en-US', lektor: 'pl-PL' };
 
 function systemowy(tekst, glos, predkosc) {
   return new Promise((res) => {
