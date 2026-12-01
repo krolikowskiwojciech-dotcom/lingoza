@@ -185,7 +185,7 @@ async function ekranNauka() {
         lista.append(kartaStosu({
           kolor: meta.kolor || KOLORY[i % KOLORY.length], tytul: meta.tytul, opis: meta.opis, emoji: meta.emoji, ikona: meta.ikona || 'grafiki/cwiczenia/pisanie.webp',
           proc: ost?.ile ? ost.dobrze / ost.ile : 0, href: `#/kartkowka/${meta.id}`, i, pakiety: [],
-          etykieta: meta.termin ? kiedyKartkowka(meta.termin, meta.nazwa) : wielka(meta.nazwa || 'kartkówka'),
+          etykieta: etykietaKartkowki(meta),
           meta: [`${meta.bloki} ${meta.bloki === 1 ? 'blok' : meta.bloki < 5 ? 'bloki' : 'bloków'} · ${meta.zadan} ${odmZadan(meta.zadan)}`, ost ? `ostatnio ${ost.dobrze}/${ost.ile}` : null].filter(Boolean).join(' · '),
         }));
       }
@@ -648,6 +648,10 @@ const dniDo = (iso) => Math.round((new Date(iso + 'T12:00:00') - new Date(new Da
 // nazwa: „kartkówka” albo z pakietu (np. „poprawa”)
 const kiedyKartkowka = (iso, nazwa) => { const n = nazwa || 'kartkówka'; const d = dniDo(iso); return d === 0 ? `${n} dziś!` : d === 1 ? `${n} jutro` : d < 0 ? `${n} była ${dataPL(iso)}` : `${n} ${dataPL(iso)}`; };
 const wielka = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const dataKrotka = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' });
+// plakietka kartkówki: termin („poprawa jutro”), a bez terminu — nazwa i data przesłania („Poprawa · 1 gru”; Wojtek 2026-12-01)
+const etykietaKartkowki = (meta) => (meta.termin ? kiedyKartkowka(meta.termin, meta.nazwa)
+  : [wielka(meta.nazwa || 'kartkówka'), meta.dodano ? dataKrotka(meta.dodano) : null].filter(Boolean).join(' · '));
 const odmZadan = (n) => (n === 1 ? 'zadanie' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'zadania' : 'zadań');
 const ostatniaProba = (id) => (S.stan.kartkowki?.[id] || []).filter((p) => !p.tylko).pop() || null;
 
@@ -655,8 +659,7 @@ function kartaKartkowki(meta) {
   const ost = ostatniaProba(meta.id);
   return h('a', { class: `karta-pakietu kolor-${meta.kolor}`, href: `#/kartkowka/${meta.id}` },
     h('div', { class: 'kp-gora' }, h('span', { class: 'kp-emoji' }, obrazek(meta.ikona || 'grafiki/cwiczenia/pisanie.webp', meta.emoji)), h('div', {},
-      meta.termin ? h('span', { class: 'termin' + (dniDo(meta.termin) <= 1 && dniDo(meta.termin) >= 0 ? ' pilne' : '') }, kiedyKartkowka(meta.termin, meta.nazwa))
-        : meta.nazwa ? h('span', { class: 'termin' }, meta.nazwa) : null,
+      h('span', { class: 'termin' + (meta.termin && dniDo(meta.termin) <= 1 && dniDo(meta.termin) >= 0 ? ' pilne' : '') }, etykietaKartkowki(meta)),
       h('div', { class: 'kp-tytul serif' }, meta.tytul),
       h('small', {}, `${meta.bloki} ${meta.bloki === 1 ? 'blok' : meta.bloki < 5 ? 'bloki' : 'bloków'} · ${meta.zadan} ${odmZadan(meta.zadan)}`))),
     meta.opis ? h('div', { class: 'kp-opis' }, meta.opis) : null,
@@ -677,7 +680,7 @@ async function ekranKartkowka(id) {
   ekran('nauka',
     h('div', { class: `naglowek-dzialu kolor-${meta.kolor}` },
       wroc({ href: '#/' }),
-      h('small', { class: 'kat-etykieta' }, meta.termin ? kiedyKartkowka(meta.termin, meta.nazwa) : wielka(meta.nazwa || 'kartkówka')),
+      h('small', { class: 'kat-etykieta' }, etykietaKartkowki(meta)),
       h('img', { class: 'nagl-ikona', src: meta.ikona || 'grafiki/cwiczenia/pisanie.webp', alt: '' }),
       h('h1', { class: 'serif' }, meta.tytul),
       meta.opis ? h('p', {}, meta.opis) : null,
