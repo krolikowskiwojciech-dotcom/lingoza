@@ -11,6 +11,8 @@ export const GLOSY = {
     george: { id: 'JBFqnCBsd6RMkjVDRZzb', opis: 'George, brytyjski, mężczyzna' },
     sarah: { id: 'EXAVITQu4vr4xnSDxMaL', opis: 'Sarah, amerykański, kobieta' },
     brian: { id: 'nPczCjzI2devNBz1zQrb', opis: 'Brian, amerykański, mężczyzna' },
+    // polska lektorka filmów z wyjaśnieniem (js/filmy.js); nagrywana z language_code „pl”
+    kinga: { id: 'hq1SDzCP9HutY7Ea9PAW', opis: 'Kinga, polski lektor filmów z wyjaśnieniem', jezyk: 'pl' },
   },
 };
 

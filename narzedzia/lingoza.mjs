@@ -5,6 +5,7 @@
 //   node narzedzia/lingoza.mjs nagraj             — ile znaków kosztują brakujące nagrania (nic nie wysyła)
 //   node narzedzia/lingoza.mjs nagraj --tak       — generuje brakujące nagrania w ElevenLabs
 //   node narzedzia/lingoza.mjs nagraj --tak --limit 5000   — z limitem znaków
+//   node narzedzia/lingoza.mjs nagraj --tak --tylko <id-pakietu>,filmy   — tylko wskazane pakiety / filmy
 // Klucz ElevenLabs: zmienna ELEVENLABS_API_KEY albo plik .env Wojtka na iCloud (nigdy nie wypisywany).
 
 import fs from 'node:fs';
@@ -12,6 +13,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { MODEL, GLOSY, nagraniaPozycji, nagraniaArtykulu, nazwaPliku } from '../js/glosy.js';
+import { FILMY, nagraniaFilmow } from '../js/filmy.js';
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JEZYK = 'en';
@@ -32,7 +34,7 @@ function wczytajWszystko() {
 const TYPY = new Set(['slowo', 'zwrot', 'kolokacja', 'idiom', 'phrasal', 'zdanie', 'gramatyka']);
 const TYPY_FRAZ = new Set(['idiom', 'phrasal', 'kolokacja', 'konstrukcja', 'zwrot']);
 // kartkówki: ćwiczenia, które same sprawdzają odpowiedź (bez fiszek i mówienia), profile dzieci/dorosłych z rodziny
-const CW_KARTKOWKI = new Set(['plen', 'wpisz', 'enpl', 'enpl-wpisz', 'sluchaj', 'sluchaj-wpisz', 'obrazek', 'dyktando', 'uloz', 'luka', 'gram-wybor', 'gram-wpisz']);
+const CW_KARTKOWKI = new Set(['plen', 'wpisz', 'enpl', 'enpl-wpisz', 'sluchaj', 'sluchaj-wpisz', 'obrazek', 'obrazek-wpisz', 'dyktando', 'uloz', 'luka', 'gram-wybor', 'gram-wpisz']);
 const PROFILE = new Set(['wojtek', 'magda', 'aniela', 'julian']);
 
 function sprawdzKartkowke(pk, bledy, uwagi) {
@@ -51,6 +53,8 @@ function sprawdzKartkowke(pk, bledy, uwagi) {
     for (const c of cw) if (!CW_KARTKOWKI.has(c)) bledy.push(`${gdzie}: nieznane ćwiczenie ${c}`);
     if (!(b.pozycje || []).length) bledy.push(`${gdzie}: blok bez pozycji`);
     if (b.ile && b.ile > b.pozycje.length) bledy.push(`${gdzie}: ile=${b.ile}, a pozycji jest ${b.pozycje.length}`);
+    if (b.film && !FILMY[b.film]) bledy.push(`${gdzie}: nie ma filmu ${b.film} w js/filmy.js`);
+    for (const id of b.zawsze || []) if (!(b.pozycje || []).includes(id)) bledy.push(`${gdzie}: „zawsze” zawiera ${id}, którego nie ma w pozycjach bloku`);
     for (const id of b.pozycje || []) {
       const p = poz.get(id);
       if (!p) { bledy.push(`${gdzie}: nie ma pozycji ${id}`); continue; }
@@ -59,6 +63,8 @@ function sprawdzKartkowke(pk, bledy, uwagi) {
       const pasujace = cw.filter((c) => c.startsWith('gram-') === gram);
       if (!pasujace.length) bledy.push(`${gdzie}: pozycja ${id} (${p.typ}) nie ma pasującego ćwiczenia w ${cw.join(', ')}`);
       if (pasujace.includes('obrazek') && !p.obraz) bledy.push(`${gdzie}: ${id} — ćwiczenie „obrazek” wymaga pola obraz`);
+      if (pasujace.includes('obrazek-wpisz') && !p.ilustracja && !p.obraz) bledy.push(`${gdzie}: ${id} — „obrazek-wpisz” wymaga pola ilustracja albo obraz`);
+      if (p.ilustracja && !fs.existsSync(path.join(KORZEN, p.ilustracja))) bledy.push(`${gdzie}: ${id} — brak pliku ${p.ilustracja}`);
       if (pasujace.includes('luka') && !(p.przyklady || []).some((x) => x.luka || x.en.toLowerCase().includes(p.en.toLowerCase()))) uwagi.push(`${gdzie}: ${id} — „luka” bez przykładu z hasłem (zamieni się na „wpisz”)`);
       if (gram && !p.wyjasnienie) bledy.push(`${gdzie}: ${id} — zdanie gramatyczne w kartkówce musi mieć wyjasnienie (pokazywane po błędzie)`);
     }
@@ -138,8 +144,8 @@ function katalog(dane) {
       start: !!p.start, liczba: p.pozycje.length, ikona: ikona(p), ...(p.ikona ? { wlasnaIkona: p.ikona } : {}),
       ...(p.kurs ? { kurs: p.kurs } : {}), ...(p.profile ? { profile: p.profile } : {}), ...(p.przypiety ? { przypiety: true } : {}),
       ...(p.rodzaj === 'kartkowka' ? {
-        profile: p.profile, termin: p.termin || null, dodano: p.dodano || null, bloki: p.bloki.length,
-        zadan: p.bloki.reduce((n, b) => n + (b.ile || b.pozycje.length), 0),
+        profile: p.profile, termin: p.termin || null, dodano: p.dodano || null, bloki: p.bloki.length, ...(p.nazwa ? { nazwa: p.nazwa } : {}),
+        zadan: p.bloki.reduce((n, b) => n + Math.max(b.ile || b.pozycje.length, (b.zawsze || []).length), 0),
       } : {}),
     })),
     artykuly: dane.artykuly.map((a) => ({
@@ -155,7 +161,7 @@ function katalog(dane) {
 
 async function potrzebneNagrania(dane) {
   const lista = [];
-  for (const pk of dane.pakiety) for (const p of pk.pozycje) lista.push(...nagraniaPozycji(JEZYK, pk.id, p));
+  for (const pk of dane.pakiety) for (const p of pk.pozycje) lista.push(...nagraniaPozycji(JEZYK, pk.id, p).map((n) => ({ ...n, zrodlo: pk.id })));
   for (const a of dane.artykuly) lista.push(...nagraniaArtykulu(a));
   for (const pk of dane.pakiety) for (const x of pk.lekcja?.przyklady || []) lista.push({ tekst: x.en, glos: 'alice', rola: 'gram-przyklad' });
   for (const pk of dane.pakiety) for (const k of pk.lekcja?.kroki || []) for (const x of k.przyklady || []) lista.push({ tekst: x.en, glos: 'alice', rola: 'gram-krok' });
@@ -164,10 +170,13 @@ async function potrzebneNagrania(dane) {
     for (const x of b.lekcja?.przyklady || []) lista.push({ tekst: x.en, glos: 'alice', rola: 'gram-przyklad' });
     for (const k of b.lekcja?.kroki || []) for (const x of k.przyklady || []) lista.push({ tekst: x.en, glos: 'alice', rola: 'gram-krok' });
   }
+  // filmy z wyjaśnieniem (js/filmy.js): polska lektorka i zdania angielskie
+  lista.push(...nagraniaFilmow().map((n) => ({ ...n, zrodlo: 'filmy' })));
   const unik = new Map();
   for (const n of lista) {
     const plik = await nazwaPliku(JEZYK, n.glos, n.tekst);
-    if (!unik.has(plik)) unik.set(plik, { ...n, plik });
+    if (!unik.has(plik)) unik.set(plik, { ...n, plik, zrodla: new Set() });
+    if (n.zrodlo) unik.get(plik).zrodla.add(n.zrodlo);
   }
   return [...unik.values()];
 }
@@ -183,7 +192,7 @@ function kluczEL() {
 
 async function tts(klucz, glos, tekst) {
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${GLOSY[JEZYK][glos].id}?output_format=mp3_44100_64`;
-  const body = { text: tekst, model_id: MODEL, language_code: JEZYK };
+  const body = { text: tekst, model_id: MODEL, language_code: GLOSY[JEZYK][glos].jezyk || JEZYK };
   for (let proba = 0; proba < 4; proba++) {
     const r = await fetch(url, { method: 'POST', headers: { 'xi-api-key': klucz, 'Content-Type': 'application/json', Accept: 'audio/mpeg' }, body: JSON.stringify(body) });
     if (r.ok) return Buffer.from(await r.arrayBuffer());
@@ -201,10 +210,11 @@ function zapiszIndeks() {
   return lista.length;
 }
 
-async function nagraj(dane, { tak, limit }) {
+// tylko: lista id pakietów (i/lub „filmy”) — nagrywa wyłącznie ich brakujące nagrania
+async function nagraj(dane, { tak, limit, tylko }) {
   fs.mkdirSync(AUDIO, { recursive: true });
   const wszystkie = await potrzebneNagrania(dane);
-  const brak = wszystkie.filter((n) => !fs.existsSync(path.join(AUDIO, n.plik)));
+  const brak = wszystkie.filter((n) => !fs.existsSync(path.join(AUDIO, n.plik)) && (!tylko || [...n.zrodla].some((z) => tylko.includes(z))));
   const znaki = brak.reduce((s, n) => s + n.tekst.length, 0);
   console.log(`Nagrań potrzebnych: ${wszystkie.length}, brakuje: ${brak.length}, znaków do wygenerowania: ${znaki}`);
   if (!tak) { console.log('Nic nie wysłano. Dodaj --tak, żeby wygenerować.'); return; }
@@ -236,7 +246,8 @@ if (cmd === 'sprawdz' || cmd === 'katalog' || cmd === 'wszystko') {
   } else console.log('OK');
 } else if (cmd === 'nagraj') {
   const li = arg.indexOf('--limit');
-  await nagraj(dane, { tak: arg.includes('--tak'), limit: li >= 0 ? Number(arg[li + 1]) : 0 });
+  const ti = arg.indexOf('--tylko');
+  await nagraj(dane, { tak: arg.includes('--tak'), limit: li >= 0 ? Number(arg[li + 1]) : 0, tylko: ti >= 0 ? arg[ti + 1].split(',') : null });
 } else {
   console.log('Użycie: node narzedzia/lingoza.mjs sprawdz | katalog | nagraj [--tak] [--limit N]');
 }

@@ -350,7 +350,8 @@ function poleLuki(odp, jezyk = 'en') {
   return h('input', { class: 'wpis-luka', type: 'text', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', lang: jezyk, enterkeyhint: 'done', 'aria-label': 'Brakujące słowo', style: { width: `${dl}ch` } });
 }
 
-async function wpis(pole, { naglowek, tresc, wzorce, p, rozw, xp = XP.wpisz, poSprawdzeniu, typ = 'wpisz', jezyk = 'en', podpowiedz, wLuce, naBlad = null, przepisz = null }) {
+// scisle: liczy się pisownia (ćwiczenie „Podpisz obrazek” jak na sprawdzianie) — literówka to błąd
+async function wpis(pole, { naglowek, tresc, wzorce, p, rozw, xp = XP.wpisz, poSprawdzeniu, typ = 'wpisz', jezyk = 'en', podpowiedz, wLuce, naBlad = null, przepisz = null, scisle = false }) {
   wyczysc(pole);
   const input = wLuce || h('input', { class: 'wpis', type: 'text', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', lang: jezyk, placeholder: jezyk === 'pl' ? 'Wpisz po polsku…' : 'Wpisz po angielsku…', enterkeyhint: 'done' });
   let zPodpowiedzia = false;
@@ -368,7 +369,8 @@ async function wpis(pole, { naglowek, tresc, wzorce, p, rozw, xp = XP.wpisz, poS
       input.blur(); input.disabled = true;
       // po polsku: bez ogonków i bez zaimków dzierżawczych (twoją/swoją/moją — „your” zwykle pomijamy)
       const plN = (t) => bezOgonkow(t).toLowerCase().replace(/\b(twoj|swoj|moj)\w*\s*/g, '').trim();
-      const w = jezyk === 'pl' ? sprawdzWpis(plN(input.value), wzorce.map(plN)) : sprawdzWpis(input.value, wzorce);
+      let w = jezyk === 'pl' ? sprawdzWpis(plN(input.value), wzorce.map(plN)) : sprawdzWpis(input.value, wzorce);
+      if (scisle && w === 'literowka') w = 'zle';
       input.classList.add(w === 'zle' ? 'zle' : 'ok');
       poSprawdzeniu?.();
       if (w === 'zle') wibracja(60);
@@ -399,6 +401,17 @@ export function wpiszZnaczenie(pole, p, { sluch = false } = {}) {
 export function wpiszPlEn(pole, p) {
   const g = losowyGlos(p);
   return wpis(pole, { naglowek: 'Napisz po angielsku', tresc: h('div', { class: 'cw-tekst' }, h('div', { class: 'cw-pl' }, p.pl)), wzorce: [p.en, ...(p.alt || [])], p, poSprawdzeniu: () => graj(p.en, g), podpowiedz: { tekst: p.en, glos: g } });
+}
+
+// „Podpisz obrazek” jak na sprawdzianie: ilustracja, pierwsza i ostatnia litera, liczba kratek; liczy się pisownia.
+const wzorSlowa = (en) => [...en].map((c, i, a) => (i === 0 || i === a.length - 1 || !/[a-z]/i.test(c) ? c : '_')).join(' ');
+export function obrazekWpisz(pole, p) {
+  if (!p.ilustracja && !p.obraz) return wpiszPlEn(pole, p);
+  const g = losowyGlos(p);
+  const tresc = h('div', { class: 'cw-obrazek-wpisz' },
+    p.ilustracja ? h('img', { class: 'intro-ilustracja', src: p.ilustracja, alt: '' }) : h('div', { class: 'intro-obraz' }, p.obraz),
+    h('div', { class: 'wzor-slowa', 'aria-label': `${p.en.length} liter, pierwsza ${p.en[0]}` }, p.wzor || wzorSlowa(p.en)));
+  return wpis(pole, { naglowek: 'Popatrz na obrazek i napisz wyraz', tresc, wzorce: [p.en, ...(p.alt || [])], p, poSprawdzeniu: () => graj(p.en, g), typ: 'wpisz', scisle: true });
 }
 
 export function dyktando(pole, p) {
@@ -440,7 +453,7 @@ export function gramWpisz(pole, p) {
     p.podpowiedz ? h('div', { class: 'podpowiedz' }, p.podpowiedz) : null,
     przyciskTabelki(p));
   return wpis(pole, {
-    naglowek: 'Wpisz brakujące słowo', tresc, wLuce, naBlad: tabelaDla(p), wzorce: [p.odp, ...(p.alt || [])], przepisz: [p.odp, ...(p.alt || []), zdanieGram(p)], p, poSprawdzeniu: () => { lg.rozwiazane(); graj(pelne, gl); },
+    naglowek: /\s/.test(p.odp.trim()) ? 'Wpisz brakujące słowa' : 'Wpisz brakujące słowo', tresc, wLuce, naBlad: tabelaDla(p), wzorce: [p.odp, ...(p.alt || [])], przepisz: [p.odp, ...(p.alt || []), zdanieGram(p)], p, poSprawdzeniu: () => { lg.rozwiazane(); graj(pelne, gl); },
     rozw: h('div', { class: 'rozw' }, h('div', { class: 'rozw-en klik', onclick: () => graj(pelne, glosPrzykladu(p)) }, pelne, ' ', przyciskAudio(pelne, glosPrzykladu(p))), p.wyjasnienie ? h('div', { class: 'rozw-uwaga' }, p.wyjasnienie) : null),
   });
 }
@@ -656,6 +669,6 @@ function mowSamoocena(pole, p) {
 }
 
 export const CWICZENIA = {
-  sluchaj, enpl, obrazek, plen, uloz, wpisz: wpiszPlEn, dyktando, luka, fiszka, mow, wymowa, 'gram-wybor': gramWybor, 'gram-wpisz': gramWpisz,
+  sluchaj, enpl, obrazek, plen, uloz, wpisz: wpiszPlEn, dyktando, luka, fiszka, mow, wymowa, 'gram-wybor': gramWybor, 'gram-wpisz': gramWpisz, 'obrazek-wpisz': obrazekWpisz,
   'enpl-wpisz': (pole, p) => wpiszZnaczenie(pole, p), 'sluchaj-wpisz': (pole, p) => wpiszZnaczenie(pole, p, { sluch: true }),
 };

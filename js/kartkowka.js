@@ -11,9 +11,17 @@ import { stop } from './audio.js';
 import { dzwiek, zerujSerie } from './dzwieki.js';
 import { potwierdz, ik } from './grafiki.js';
 import { przyciskWyslij, minuty, procent } from './wynik.js';
+import { odtwarzacz } from './film.js';
 
 const BLOKADA_MS = 1200;
-export const CWICZENIA_KARTKOWKI = ['plen', 'wpisz', 'enpl', 'enpl-wpisz', 'sluchaj', 'sluchaj-wpisz', 'obrazek', 'dyktando', 'uloz', 'luka', 'gram-wybor', 'gram-wpisz'];
+export const CWICZENIA_KARTKOWKI = ['plen', 'wpisz', 'enpl', 'enpl-wpisz', 'sluchaj', 'sluchaj-wpisz', 'obrazek', 'obrazek-wpisz', 'dyktando', 'uloz', 'luka', 'gram-wybor', 'gram-wpisz'];
+
+// pozycje bloku na rundę: „zawsze” (np. słowa z błędów na sprawdzianie) plus losowe do liczby „ile”, wymieszane
+function pozycjeRundy(b) {
+  const zawsze = (b.zawsze || []).filter((x) => b.pozycje.includes(x));
+  const ile = Math.max(b.ile || b.pozycje.length, zawsze.length);
+  return mieszaj([...zawsze, ...mieszaj(b.pozycje.filter((x) => !zawsze.includes(x)))].slice(0, ile));
+}
 const KOLORY = ['lila', 'mietowy', 'zolty', 'brzoskwinia', 'niebieski', 'rozowy'];
 
 const odm = (n, a, b, c) => { const j = n % 10, d = n % 100; return n === 1 ? a : j >= 2 && j <= 4 && (d < 12 || d > 14) ? b : c; };
@@ -40,7 +48,7 @@ export async function uruchomKartkowke({ stan, info, id, bloki: wybraneBloki, ty
   const bloki = [];
   for (const [nr, b] of pk.bloki.entries()) {
     if (wybraneBloki && !wybraneBloki.includes(b.id)) continue;
-    const ids = tylkoPozycje ? tylkoPozycje[b.id] || [] : mieszaj(b.pozycje).slice(0, b.ile || b.pozycje.length);
+    const ids = tylkoPozycje ? tylkoPozycje[b.id] || [] : pozycjeRundy(b);
     if (!ids.length) continue;
     const kolejka = [];
     for (const [i, pid] of ids.entries()) {
@@ -61,9 +69,11 @@ export async function uruchomKartkowke({ stan, info, id, bloki: wybraneBloki, ty
   ustawBlokadePoBledzie(BLOKADA_MS);
 
   let przerwano = false;
+  let film = null; // film z wyjaśnieniem przed blokiem (js/film.js) — zatrzymywany przy wyjściu
+  const zatrzymajFilm = () => { film?.zatrzymaj(); film = null; };
   let rozwiaz;
   const koniec = new Promise((r) => { rozwiaz = r; });
-  const zakoncz = () => { stop(); ustawBlokadePoBledzie(0); ekran.remove(); document.body.classList.remove('w-lekcji'); rozwiaz(); };
+  const zakoncz = () => { zatrzymajFilm(); stop(); ustawBlokadePoBledzie(0); ekran.remove(); document.body.classList.remove('w-lekcji'); rozwiaz(); };
   const ustawKolor = (b) => { ekran.className = `lekcja w-kolorze kartkowka kolor-${kolorBloku(pk, b.nr)}`; };
   const odswiezPasek = (nrB, poz) => {
     const razem = bloki.reduce((n, b) => n + b.kolejka.length, 0);
@@ -74,6 +84,7 @@ export async function uruchomKartkowke({ stan, info, id, bloki: wybraneBloki, ty
   zamknij.onclick = async () => {
     if (!(await potwierdz({ tytul: 'Przerwać kartkówkę?', tekst: 'Wynik zapisze się jako przerwany. Możesz go i tak wysłać.', tak: 'Przerwij', nie: 'Ćwiczę dalej', poza: 'serce' }))) return;
     przerwano = true;
+    zatrzymajFilm();
     podsumowanie(true);
   };
 
@@ -84,17 +95,22 @@ export async function uruchomKartkowke({ stan, info, id, bloki: wybraneBloki, ty
     const ile = b.kolejka.length;
     const kroki = b.blok.lekcja ? krokiGramatyki(b.blok.lekcja) : [];
     zerujSerie(); dzwiek('start-bloku');
+    zatrzymajFilm();
+    const st = h('div', { class: 'stopka' });
+    const btn = h('button', { class: 'btn glowny szeroki', type: 'button' }, b.blok.film ? 'Zaczynam ćwiczenia' : 'Zaczynam');
+    // film z wyjaśnieniem: start dotknięciem; po obejrzeniu przycisk ćwiczeń pulsuje
+    film = b.blok.film ? odtwarzacz(b.blok.film, { poKoncu: () => btn.classList.add('puls') }) : null;
     pole.append(h('div', { class: 'gram-lekcja' },
       h('div', { class: 'kat-etykieta' }, `Blok ${nrB + 1} z ${bloki.length} · ${ile} ${odm(ile, 'zadanie', 'zadania', 'zadań')}`),
       h('h2', { class: 'serif kartkowka-tytul' }, b.blok.tytul),
       b.blok.polecenie ? h('p', { class: 'kartkowka-polecenie' }, b.blok.polecenie) : null,
+      film,
       kroki.length ? h('div', { class: 'gram-kroki-lista' }, kroki.map((k, i) => krokGramatyki(k, i))) : null));
-    const st = h('div', { class: 'stopka' });
     pole.append(st);
+    st.append(btn);
     return new Promise((res) => {
-      const btn = h('button', { class: 'btn glowny szeroki', type: 'button', onclick: () => res() }, 'Zaczynam');
-      st.append(btn);
-      btn.focus();
+      btn.onclick = () => { zatrzymajFilm(); res(); };
+      if (!film) btn.focus();
     });
   }
 

@@ -55,14 +55,14 @@ export function stop() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
 
-const AKCENT = { alice: 'en-GB', george: 'en-GB', sarah: 'en-US', brian: 'en-US' };
+const AKCENT = { alice: 'en-GB', george: 'en-GB', sarah: 'en-US', brian: 'en-US', kinga: 'pl-PL' };
 
 function systemowy(tekst, glos, predkosc) {
   return new Promise((res) => {
     if (!('speechSynthesis' in window)) return res(false);
     const u = new SpeechSynthesisUtterance(tekst);
     u.lang = AKCENT[glos] || 'en-GB';
-    const v = speechSynthesis.getVoices().find((x) => x.lang === u.lang) || speechSynthesis.getVoices().find((x) => x.lang.startsWith('en'));
+    const v = speechSynthesis.getVoices().find((x) => x.lang === u.lang) || speechSynthesis.getVoices().find((x) => x.lang.startsWith(u.lang.slice(0, 2)));
     if (v) u.voice = v;
     u.rate = 0.95 * predkosc;
     u.onend = () => res(true);

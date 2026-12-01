@@ -771,6 +771,33 @@
    ]
   },
   {
+   "id": "kartkowka-2026-12-01-aniela-poprawa-u2",
+   "plik": "pakiety/kartkowka-2026-12-01-aniela-poprawa-u2.json",
+   "rodzaj": "kartkowka",
+   "kategoria": "poza",
+   "dzial": "szkola",
+   "tytul": "Poprawa sprawdzianu: Unit 2",
+   "opis": "Ubrania, this/that/these/those, pytania z am/is/are, krótkie odpowiedzi i pytania o ciebie. Każdy temat najpierw na krótkim filmie.",
+   "emoji": "📝",
+   "kolor": "rozowy",
+   "poziom": "A1",
+   "dla": [
+    "dzieci"
+   ],
+   "start": false,
+   "liczba": 64,
+   "ikona": "grafiki/cwiczenia/pisanie.webp",
+   "wlasnaIkona": "grafiki/cwiczenia/pisanie.webp",
+   "profile": [
+    "aniela"
+   ],
+   "termin": null,
+   "dodano": "2026-12-01",
+   "bloki": 5,
+   "nazwa": "poprawa",
+   "zadan": 41
+  },
+  {
    "id": "podroze-hotel-restauracja",
    "plik": "pakiety/podroze-hotel-restauracja.json",
    "rodzaj": "slowka",

@@ -1,0 +1,1087 @@
+{
+ "id": "kartkowka-2026-12-01-aniela-poprawa-u2",
+ "rodzaj": "kartkowka",
+ "kategoria": "poza",
+ "dzial": "szkola",
+ "nazwa": "poprawa",
+ "tytul": "Poprawa sprawdzianu: Unit 2",
+ "opis": "Ubrania, this/that/these/those, pytania z am/is/are, krótkie odpowiedzi i pytania o ciebie. Każdy temat najpierw na krótkim filmie.",
+ "emoji": "📝",
+ "ikona": "grafiki/cwiczenia/pisanie.webp",
+ "kolor": "rozowy",
+ "poziom": "A1",
+ "dla": [
+  "dzieci"
+ ],
+ "profile": [
+  "aniela"
+ ],
+ "dodano": "2026-12-01",
+ "bloki": [
+  {
+   "id": "ubrania",
+   "tytul": "Ubrania: pisownia",
+   "polecenie": "Najpierw film. Potem podpisz obrazki — jak na sprawdzianie liczy się każda litera.",
+   "film": "u2-ubrania",
+   "cwiczenia": [
+    "obrazek-wpisz"
+   ],
+   "pozycje": [
+    "boots",
+    "cap",
+    "coat",
+    "dress",
+    "hoodie",
+    "jacket",
+    "jeans",
+    "jumper",
+    "shirt",
+    "shoes",
+    "skirt",
+    "t-shirt",
+    "top",
+    "tracksuit",
+    "trainers",
+    "trousers"
+   ],
+   "zawsze": [
+    "trousers",
+    "skirt",
+    "trainers",
+    "jacket"
+   ],
+   "ile": 9
+  },
+  {
+   "id": "this-that",
+   "tytul": "This, that, these, those",
+   "polecenie": "Krótka strzałka = blisko, długa = daleko. Patrz też, czy rzecz jest jedna, czy jest ich kilka.",
+   "film": "u2-this-that",
+   "cwiczenia": [
+    "gram-wybor",
+    "gram-wpisz"
+   ],
+   "pozycje": [
+    "td1",
+    "td2",
+    "td3",
+    "td4",
+    "td5",
+    "td6",
+    "td7",
+    "td8",
+    "td9",
+    "td10",
+    "td11",
+    "td12"
+   ],
+   "zawsze": [
+    "td1",
+    "td2",
+    "td3",
+    "td4"
+   ],
+   "ile": 8
+  },
+  {
+   "id": "pytania",
+   "tytul": "Pytania z am, is, are",
+   "polecenie": "Osoba jest w nawiasie. W lukę wpisz czasownik i osobę.",
+   "film": "u2-pytania",
+   "cwiczenia": [
+    "gram-wpisz",
+    "gram-wybor"
+   ],
+   "pozycje": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8",
+    "q9",
+    "q10",
+    "q11",
+    "q12",
+    "q13"
+   ],
+   "zawsze": [
+    "q3",
+    "q5",
+    "q6"
+   ],
+   "ile": 8
+  },
+  {
+   "id": "odpowiedzi",
+   "tytul": "Krótkie odpowiedzi",
+   "polecenie": "Odpowiedz krótko: osoba i czasownik. Przy „tak” bez skrótu.",
+   "film": "u2-odpowiedzi",
+   "cwiczenia": [
+    "gram-wpisz",
+    "gram-wybor"
+   ],
+   "pozycje": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11"
+   ],
+   "zawsze": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "ile": 8
+  },
+  {
+   "id": "o-sobie",
+   "tytul": "Pytania o ciebie",
+   "polecenie": "Uzupełnij rozmowę: What, Where, Who, How old, name, years.",
+   "film": "u2-o-sobie",
+   "cwiczenia": [
+    "gram-wybor",
+    "gram-wpisz"
+   ],
+   "pozycje": [
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12"
+   ],
+   "zawsze": [
+    "f4",
+    "f5",
+    "f11"
+   ],
+   "ile": 8
+  }
+ ],
+ "pozycje": [
+  {
+   "id": "boots",
+   "typ": "slowo",
+   "en": "boots",
+   "pl": "buty, kozaki",
+   "przyklady": [
+    {
+     "en": "My boots are black.",
+     "pl": "Moje kozaki są czarne."
+    }
+   ],
+   "uwaga": "Boots to wysokie buty – kozaki albo trapery.",
+   "obraz": "👢",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/boots.webp"
+  },
+  {
+   "id": "cap",
+   "typ": "slowo",
+   "en": "cap",
+   "pl": "czapka (z daszkiem)",
+   "przyklady": [
+    {
+     "en": "This is my new cap.",
+     "pl": "To moja nowa czapka."
+    }
+   ],
+   "obraz": "🧢",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/cap.webp"
+  },
+  {
+   "id": "coat",
+   "typ": "slowo",
+   "en": "coat",
+   "pl": "płaszcz, kurtka",
+   "przyklady": [
+    {
+     "en": "Your coat is very nice.",
+     "pl": "Twój płaszcz jest bardzo ładny."
+    }
+   ],
+   "uwaga": "Coat to długa, ciepła kurtka albo płaszcz na zimę.",
+   "obraz": "🧥",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/coat.webp"
+  },
+  {
+   "id": "dress",
+   "typ": "slowo",
+   "en": "dress",
+   "pl": "sukienka",
+   "przyklady": [
+    {
+     "en": "I like your pink dress.",
+     "pl": "Podoba mi się twoja różowa sukienka."
+    }
+   ],
+   "obraz": "👗",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/dress.webp"
+  },
+  {
+   "id": "hoodie",
+   "typ": "slowo",
+   "en": "hoodie",
+   "pl": "bluza z kapturem",
+   "przyklady": [
+    {
+     "en": "My hoodie is grey.",
+     "pl": "Moja bluza z kapturem jest szara."
+    }
+   ],
+   "uwaga": "Hood to kaptur – stąd hoodie.",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/hoodie.webp"
+  },
+  {
+   "id": "jacket",
+   "typ": "slowo",
+   "en": "jacket",
+   "pl": "kurtka",
+   "przyklady": [
+    {
+     "en": "Where is my jacket?",
+     "pl": "Gdzie jest moja kurtka?"
+    }
+   ],
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/jacket.webp"
+  },
+  {
+   "id": "jeans",
+   "typ": "slowo",
+   "en": "jeans",
+   "pl": "dżinsy",
+   "przyklady": [
+    {
+     "en": "My jeans are blue.",
+     "pl": "Moje dżinsy są niebieskie."
+    }
+   ],
+   "uwaga": "Jeans to zawsze liczba mnoga: my jeans are…",
+   "obraz": "👖",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/jeans.webp"
+  },
+  {
+   "id": "jumper",
+   "typ": "slowo",
+   "en": "jumper",
+   "pl": "bluza, sweter",
+   "przyklady": [
+    {
+     "en": "This jumper is warm.",
+     "pl": "Ten sweter jest ciepły."
+    }
+   ],
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/jumper.webp"
+  },
+  {
+   "id": "shirt",
+   "typ": "slowo",
+   "en": "shirt",
+   "pl": "koszula",
+   "przyklady": [
+    {
+     "en": "His shirt is white.",
+     "pl": "Jego koszula jest biała."
+    }
+   ],
+   "uwaga": "Shirt ma guziki i kołnierzyk, T-shirt – nie.",
+   "obraz": "👔",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/shirt.webp"
+  },
+  {
+   "id": "shoes",
+   "typ": "slowo",
+   "en": "shoes",
+   "pl": "buty",
+   "przyklady": [
+    {
+     "en": "Where are my shoes?",
+     "pl": "Gdzie są moje buty?"
+    }
+   ],
+   "obraz": "👞",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/shoes.webp"
+  },
+  {
+   "id": "skirt",
+   "typ": "slowo",
+   "en": "skirt",
+   "pl": "spódnica",
+   "przyklady": [
+    {
+     "en": "My skirt is short.",
+     "pl": "Moja spódnica jest krótka."
+    }
+   ],
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/skirt.webp"
+  },
+  {
+   "id": "t-shirt",
+   "typ": "slowo",
+   "en": "T-shirt",
+   "pl": "koszulka z krótkim rękawem",
+   "alt": [
+    "t-shirt",
+    "tshirt"
+   ],
+   "przyklady": [
+    {
+     "en": "My T-shirt is green.",
+     "pl": "Moja koszulka jest zielona."
+    }
+   ],
+   "obraz": "👕",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/t-shirt.webp"
+  },
+  {
+   "id": "top",
+   "typ": "slowo",
+   "en": "top",
+   "pl": "bluzka, koszulka",
+   "przyklady": [
+    {
+     "en": "I like this top.",
+     "pl": "Lubię tę bluzkę."
+    }
+   ],
+   "obraz": "👚",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/top.webp"
+  },
+  {
+   "id": "tracksuit",
+   "typ": "slowo",
+   "en": "tracksuit",
+   "pl": "dres",
+   "przyklady": [
+    {
+     "en": "My tracksuit is black.",
+     "pl": "Mój dres jest czarny."
+    }
+   ],
+   "uwaga": "Track to bieżnia, suit to strój – strój do biegania.",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/tracksuit.webp"
+  },
+  {
+   "id": "trainers",
+   "typ": "slowo",
+   "en": "trainers",
+   "pl": "trampki, buty sportowe",
+   "przyklady": [
+    {
+     "en": "My trainers are red and white.",
+     "pl": "Moje buty sportowe są czerwono-białe."
+    }
+   ],
+   "uwaga": "Po amerykańsku mówi się sneakers.",
+   "obraz": "👟",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/trainers.webp"
+  },
+  {
+   "id": "trousers",
+   "typ": "slowo",
+   "en": "trousers",
+   "pl": "spodnie",
+   "przyklady": [
+    {
+     "en": "These trousers are too long.",
+     "pl": "Te spodnie są za długie."
+    }
+   ],
+   "uwaga": "Trousers to zawsze liczba mnoga: my trousers are…",
+   "ilustracja": "grafiki/slowa/szkola-a2-ubrania/trousers.webp"
+  },
+  {
+   "id": "td1",
+   "typ": "gramatyka",
+   "en": "___ are my new shoes.",
+   "odp": "These",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "→ blisko",
+   "wyjasnienie": "Krótka strzałka = blisko. Shoes to kilka rzeczy (are) → These."
+  },
+  {
+   "id": "td2",
+   "typ": "gramatyka",
+   "en": "___ jeans aren't blue.",
+   "odp": "Those",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "———→ daleko",
+   "wyjasnienie": "Długa strzałka = daleko. Jeans to zawsze kilka rzeczy → Those."
+  },
+  {
+   "id": "td3",
+   "typ": "gramatyka",
+   "en": "___ skateboard is Tom's.",
+   "odp": "That",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "———→ daleko",
+   "wyjasnienie": "Długa strzałka = daleko. Jedna deskorolka (is) → That."
+  },
+  {
+   "id": "td4",
+   "typ": "gramatyka",
+   "en": "___ T-shirt is Dad's.",
+   "odp": "This",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "→ blisko",
+   "wyjasnienie": "Krótka strzałka = blisko. Jedna koszulka (is) → This."
+  },
+  {
+   "id": "td5",
+   "typ": "gramatyka",
+   "en": "___ boys aren't Polish.",
+   "odp": "These",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "→ blisko",
+   "wyjasnienie": "Krótka strzałka = blisko. Kilku chłopców (are) → These."
+  },
+  {
+   "id": "td6",
+   "typ": "gramatyka",
+   "en": "___ is my cap.",
+   "odp": "This",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "→ blisko",
+   "wyjasnienie": "Blisko i jedna czapka (is) → This."
+  },
+  {
+   "id": "td7",
+   "typ": "gramatyka",
+   "en": "___ trousers are too long.",
+   "odp": "These",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "→ blisko",
+   "wyjasnienie": "Blisko. Trousers to zawsze kilka rzeczy (are) → These."
+  },
+  {
+   "id": "td8",
+   "typ": "gramatyka",
+   "en": "___ girl is my sister.",
+   "odp": "That",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "———→ daleko",
+   "wyjasnienie": "Daleko i jedna dziewczyna (is) → That."
+  },
+  {
+   "id": "td9",
+   "typ": "gramatyka",
+   "en": "___ boots are Mum's.",
+   "odp": "Those",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "———→ daleko",
+   "wyjasnienie": "Daleko i kilka rzeczy (are) → Those."
+  },
+  {
+   "id": "td10",
+   "typ": "gramatyka",
+   "en": "___ trainers aren't new.",
+   "odp": "Those",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "———→ daleko",
+   "wyjasnienie": "Daleko. Trainers to zawsze kilka rzeczy → Those."
+  },
+  {
+   "id": "td11",
+   "typ": "gramatyka",
+   "en": "___ dress is too small.",
+   "odp": "That",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "———→ daleko",
+   "wyjasnienie": "Daleko i jedna sukienka (is) → That."
+  },
+  {
+   "id": "td12",
+   "typ": "gramatyka",
+   "en": "___ are my headphones.",
+   "odp": "These",
+   "opcje": [
+    "This",
+    "That",
+    "These",
+    "Those"
+   ],
+   "pl": "→ blisko",
+   "wyjasnienie": "Blisko i kilka rzeczy (are) → These."
+  },
+  {
+   "id": "q1",
+   "typ": "gramatyka",
+   "en": "___ sisters?",
+   "odp": "Are they",
+   "opcje": [
+    "Are they",
+    "Is they",
+    "They are"
+   ],
+   "pl": "(they) · Czy one są siostrami?",
+   "wyjasnienie": "They → Are. Czasownik stoi przed osobą: Are they sisters?"
+  },
+  {
+   "id": "q2",
+   "typ": "gramatyka",
+   "en": "___ Tom's cousin?",
+   "odp": "Is he",
+   "opcje": [
+    "Is he",
+    "Are he",
+    "He is"
+   ],
+   "pl": "(he) · Czy on jest kuzynem Toma?",
+   "wyjasnienie": "He → Is. Czasownik przed osobą: Is he Tom's cousin?"
+  },
+  {
+   "id": "q3",
+   "typ": "gramatyka",
+   "en": "___ cool?",
+   "odp": "Is my jacket",
+   "opcje": [
+    "Is my jacket",
+    "Are my jacket",
+    "My jacket is"
+   ],
+   "pl": "(my jacket) · Czy moja kurtka jest fajna?",
+   "wyjasnienie": "Moja kurtka to jedna rzecz (jak it) → Is my jacket cool?"
+  },
+  {
+   "id": "q4",
+   "typ": "gramatyka",
+   "en": "___ in the garden?",
+   "odp": "Are you",
+   "opcje": [
+    "Are you",
+    "Is you",
+    "You are"
+   ],
+   "pl": "(you) · Czy jesteś w ogrodzie?",
+   "wyjasnienie": "You → Are. Czasownik przed osobą: Are you in the garden?"
+  },
+  {
+   "id": "q5",
+   "typ": "gramatyka",
+   "en": "___ your best friend?",
+   "odp": "Am I",
+   "opcje": [
+    "Am I",
+    "Is I",
+    "I am"
+   ],
+   "pl": "(I) · Czy jestem twoim najlepszym przyjacielem?",
+   "wyjasnienie": "I → Am. Czasownik przed osobą: Am I your best friend?"
+  },
+  {
+   "id": "q6",
+   "typ": "gramatyka",
+   "en": "What ___?",
+   "odp": "is it",
+   "opcje": [
+    "is it",
+    "it is",
+    "are it"
+   ],
+   "pl": "(it) · Co to jest?",
+   "wyjasnienie": "Po What najpierw czasownik, potem osoba: What is it?"
+  },
+  {
+   "id": "q7",
+   "typ": "gramatyka",
+   "en": "___ at school?",
+   "odp": "Are we",
+   "opcje": [
+    "Are we",
+    "Is we",
+    "We are"
+   ],
+   "pl": "(we) · Czy jesteśmy w szkole?",
+   "wyjasnienie": "We → Are. Czasownik przed osobą: Are we at school?"
+  },
+  {
+   "id": "q8",
+   "typ": "gramatyka",
+   "en": "___ Spanish?",
+   "odp": "Is she",
+   "opcje": [
+    "Is she",
+    "Are she",
+    "She is"
+   ],
+   "pl": "(she) · Czy ona jest Hiszpanką?",
+   "wyjasnienie": "She → Is. Czasownik przed osobą: Is she Spanish?"
+  },
+  {
+   "id": "q9",
+   "typ": "gramatyka",
+   "en": "___ eleven?",
+   "odp": "Are you",
+   "opcje": [
+    "Are you",
+    "Am you",
+    "You are"
+   ],
+   "pl": "(you) · Czy masz jedenaście lat?",
+   "wyjasnienie": "You → Are: Are you eleven?"
+  },
+  {
+   "id": "q10",
+   "typ": "gramatyka",
+   "en": "___ from Poland?",
+   "odp": "Are they",
+   "opcje": [
+    "Are they",
+    "Is they",
+    "They are"
+   ],
+   "pl": "(they) · Czy oni są z Polski?",
+   "wyjasnienie": "They → Are: Are they from Poland?"
+  },
+  {
+   "id": "q11",
+   "typ": "gramatyka",
+   "en": "___ new?",
+   "odp": "Is it",
+   "opcje": [
+    "Is it",
+    "Are it",
+    "It is"
+   ],
+   "pl": "(it) · Czy to jest nowe?",
+   "wyjasnienie": "It → Is: Is it new?"
+  },
+  {
+   "id": "q12",
+   "typ": "gramatyka",
+   "en": "___ late?",
+   "odp": "Am I",
+   "opcje": [
+    "Am I",
+    "Are I",
+    "I am"
+   ],
+   "pl": "(I) · Czy jestem spóźniony?",
+   "wyjasnienie": "I → Am: Am I late?"
+  },
+  {
+   "id": "q13",
+   "typ": "gramatyka",
+   "en": "Who ___?",
+   "odp": "is she",
+   "opcje": [
+    "is she",
+    "she is",
+    "are she"
+   ],
+   "pl": "(she) · Kim ona jest?",
+   "wyjasnienie": "Po Who najpierw czasownik, potem osoba: Who is she?"
+  },
+  {
+   "id": "a1",
+   "typ": "gramatyka",
+   "en": "Is Adam in the kitchen? – No, ___.",
+   "odp": "he isn't",
+   "opcje": [
+    "he isn't",
+    "he is",
+    "Adam isn't",
+    "it isn't"
+   ],
+   "pl": "Czy Adam jest w kuchni? – Nie.",
+   "wyjasnienie": "Adam → he. Przy „nie” czasownik z n't: No, he isn't.",
+   "alt": [
+    "he is not"
+   ]
+  },
+  {
+   "id": "a2",
+   "typ": "gramatyka",
+   "en": "Is this cap new? – Yes, ___.",
+   "odp": "it is",
+   "opcje": [
+    "it is",
+    "it's",
+    "he is",
+    "this cap is"
+   ],
+   "pl": "Czy ta czapka jest nowa? – Tak.",
+   "wyjasnienie": "Ta czapka → it. Przy „tak” bez skrótu: Yes, it is."
+  },
+  {
+   "id": "a3",
+   "typ": "gramatyka",
+   "en": "Are you and your sister hungry? – No, ___.",
+   "odp": "we aren't",
+   "opcje": [
+    "we aren't",
+    "I'm not",
+    "you aren't",
+    "they aren't"
+   ],
+   "pl": "Czy ty i twoja siostra jesteście głodne? – Nie.",
+   "wyjasnienie": "Ty i siostra = my → No, we aren't.",
+   "alt": [
+    "we are not"
+   ]
+  },
+  {
+   "id": "a4",
+   "typ": "gramatyka",
+   "en": "Are those boots Dad's? – Yes, ___.",
+   "odp": "they are",
+   "opcje": [
+    "they are",
+    "they're",
+    "it is",
+    "those boots are"
+   ],
+   "pl": "Czy tamte kozaki są taty? – Tak.",
+   "wyjasnienie": "Boots to kilka rzeczy → they. Przy „tak” bez skrótu: Yes, they are."
+  },
+  {
+   "id": "a5",
+   "typ": "gramatyka",
+   "en": "Is Emma your friend? – Yes, ___.",
+   "odp": "she is",
+   "opcje": [
+    "she is",
+    "he is",
+    "she's",
+    "Emma is"
+   ],
+   "pl": "Czy Emma jest twoją koleżanką? – Tak.",
+   "wyjasnienie": "Emma → she. Przy „tak” bez skrótu: Yes, she is."
+  },
+  {
+   "id": "a6",
+   "typ": "gramatyka",
+   "en": "Are you twelve? – No, ___.",
+   "odp": "I'm not",
+   "opcje": [
+    "I'm not",
+    "I amn't",
+    "you aren't",
+    "I am"
+   ],
+   "pl": "Czy masz dwanaście lat? – Nie.",
+   "wyjasnienie": "Pytają o ciebie → I: No, I'm not.",
+   "alt": [
+    "I am not"
+   ]
+  },
+  {
+   "id": "a7",
+   "typ": "gramatyka",
+   "en": "Is your bike black? – No, ___.",
+   "odp": "it isn't",
+   "opcje": [
+    "it isn't",
+    "it is",
+    "he isn't",
+    "they aren't"
+   ],
+   "pl": "Czy twój rower jest czarny? – Nie.",
+   "wyjasnienie": "Rower → it: No, it isn't.",
+   "alt": [
+    "it is not"
+   ]
+  },
+  {
+   "id": "a8",
+   "typ": "gramatyka",
+   "en": "Are the girls at school? – Yes, ___.",
+   "odp": "they are",
+   "opcje": [
+    "they are",
+    "we are",
+    "she is",
+    "they're"
+   ],
+   "pl": "Czy dziewczyny są w szkole? – Tak.",
+   "wyjasnienie": "Girls → they. Przy „tak” bez skrótu: Yes, they are."
+  },
+  {
+   "id": "a9",
+   "typ": "gramatyka",
+   "en": "Are you OK? – Yes, ___.",
+   "odp": "I am",
+   "opcje": [
+    "I am",
+    "I'm",
+    "you are",
+    "I is"
+   ],
+   "pl": "Wszystko w porządku? – Tak.",
+   "wyjasnienie": "Pytają o ciebie → I. Przy „tak” bez skrótu: Yes, I am."
+  },
+  {
+   "id": "a10",
+   "typ": "gramatyka",
+   "en": "Are your trainers new? – No, ___.",
+   "odp": "they aren't",
+   "opcje": [
+    "they aren't",
+    "it isn't",
+    "they are",
+    "we aren't"
+   ],
+   "pl": "Czy twoje buty sportowe są nowe? – Nie.",
+   "wyjasnienie": "Trainers → they: No, they aren't.",
+   "alt": [
+    "they are not"
+   ]
+  },
+  {
+   "id": "a11",
+   "typ": "gramatyka",
+   "en": "Is Mr Brown your teacher? – No, ___.",
+   "odp": "he isn't",
+   "opcje": [
+    "he isn't",
+    "she isn't",
+    "it isn't",
+    "he is"
+   ],
+   "pl": "Czy pan Brown jest twoim nauczycielem? – Nie.",
+   "wyjasnienie": "Mr Brown → he: No, he isn't.",
+   "alt": [
+    "he is not"
+   ]
+  },
+  {
+   "id": "f1",
+   "typ": "gramatyka",
+   "en": "Hi! ___'s your name?",
+   "odp": "What",
+   "opcje": [
+    "What",
+    "Where",
+    "Who",
+    "How"
+   ],
+   "pl": "Cześć! Jak masz na imię?",
+   "wyjasnienie": "Pytamy o imię: What's your name?"
+  },
+  {
+   "id": "f2",
+   "typ": "gramatyka",
+   "en": "My ___'s Ola.",
+   "odp": "name",
+   "opcje": [
+    "name",
+    "old",
+    "years",
+    "you"
+   ],
+   "pl": "Mam na imię Ola.",
+   "wyjasnienie": "My name's… = Mam na imię…"
+  },
+  {
+   "id": "f3",
+   "typ": "gramatyka",
+   "en": "___ are you from?",
+   "odp": "Where",
+   "opcje": [
+    "Where",
+    "What",
+    "Who",
+    "How"
+   ],
+   "pl": "Skąd jesteś?",
+   "wyjasnienie": "Skąd? → Where are you from?"
+  },
+  {
+   "id": "f4",
+   "typ": "gramatyka",
+   "en": "How ___ are you?",
+   "odp": "old",
+   "opcje": [
+    "old",
+    "years",
+    "name",
+    "you"
+   ],
+   "pl": "Ile masz lat?",
+   "wyjasnienie": "Pytanie o wiek: How old are you?"
+  },
+  {
+   "id": "f5",
+   "typ": "gramatyka",
+   "en": "I'm twelve ___ old.",
+   "odp": "years",
+   "opcje": [
+    "years",
+    "old",
+    "name",
+    "what"
+   ],
+   "pl": "Mam dwanaście lat.",
+   "wyjasnienie": "W odpowiedzi: liczba + years old."
+  },
+  {
+   "id": "f6",
+   "typ": "gramatyka",
+   "en": "___'s your favourite singer?",
+   "odp": "Who",
+   "opcje": [
+    "Who",
+    "What",
+    "Where",
+    "How"
+   ],
+   "pl": "Kto jest twoim ulubionym piosenkarzem?",
+   "wyjasnienie": "Pytamy o osobę → Who."
+  },
+  {
+   "id": "f7",
+   "typ": "gramatyka",
+   "en": "___'s your favourite song?",
+   "odp": "What",
+   "opcje": [
+    "What",
+    "Who",
+    "Where",
+    "How"
+   ],
+   "pl": "Jaka jest twoja ulubiona piosenka?",
+   "wyjasnienie": "Pytamy o rzecz (piosenkę) → What."
+  },
+  {
+   "id": "f8",
+   "typ": "gramatyka",
+   "en": "___'s your favourite sports person?",
+   "odp": "Who",
+   "opcje": [
+    "Who",
+    "What",
+    "Where",
+    "How"
+   ],
+   "pl": "Kto jest twoim ulubionym sportowcem?",
+   "wyjasnienie": "Pytamy o osobę → Who."
+  },
+  {
+   "id": "f9",
+   "typ": "gramatyka",
+   "en": "___ old is your brother?",
+   "odp": "How",
+   "opcje": [
+    "How",
+    "What",
+    "Who",
+    "Where"
+   ],
+   "pl": "Ile lat ma twój brat?",
+   "wyjasnienie": "Wiek: How old…?"
+  },
+  {
+   "id": "f10",
+   "typ": "gramatyka",
+   "en": "___'s your favourite sport?",
+   "odp": "What",
+   "opcje": [
+    "What",
+    "Who",
+    "Where",
+    "How"
+   ],
+   "pl": "Jaki jest twój ulubiony sport?",
+   "wyjasnienie": "Pytamy o rzecz (sport) → What."
+  },
+  {
+   "id": "f11",
+   "typ": "gramatyka",
+   "en": "___'s your favourite film?",
+   "odp": "What",
+   "opcje": [
+    "What",
+    "Who",
+    "Where",
+    "How"
+   ],
+   "pl": "Jaki jest twój ulubiony film?",
+   "wyjasnienie": "Pytamy o rzecz (film) → What."
+  },
+  {
+   "id": "f12",
+   "typ": "gramatyka",
+   "en": "My brother is ten ___ old.",
+   "odp": "years",
+   "opcje": [
+    "years",
+    "old",
+    "name",
+    "you"
+   ],
+   "pl": "Mój brat ma dziesięć lat.",
+   "wyjasnienie": "Wiek w odpowiedzi: liczba + years old."
+  }
+ ]
+}

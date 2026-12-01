@@ -1004,3 +1004,77 @@ body[data-styl="dziecko"] .cw-polecenie .ikona-cw { width: 48px; height: 48px; }
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* ---------- zakładki dzieci: cztery (Lekcje / Gramatyka / Poza szkołą / Kartkówki) ---------- */
+.zakladki.cztery { gap: 5px; }
+.zakladki.cztery .zakladka { padding: 11px 2px; font-size: 13.5px; line-height: 1.15; clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%); }
+body[data-styl="dziecko"] .zakladki.cztery .zakladka { padding: 13px 2px; font-size: 15px; }
+
+/* ---------- kartkówka: blok z filmem, „podpisz obrazek” ---------- */
+.poz-film { color: var(--szary); display: grid; place-items: center; margin-right: 2px; }
+.poz-film .ik svg { width: 20px; height: 20px; }
+.btn.puls { animation: puls-btn 1.6s ease-in-out infinite; }
+@keyframes puls-btn { 50% { transform: scale(1.03); box-shadow: 0 0 0 6px rgba(29,28,34,.08); } }
+.cw-obrazek-wpisz { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 14px; }
+.wzor-slowa { font-size: 26px; letter-spacing: .14em; font-weight: 500; color: var(--tusz); }
+
+/* ---------- film z wyjaśnieniem (js/film.js): płótno 400×300 skalowane do szerokości ---------- */
+.film { display: flex; flex-direction: column; gap: 10px; }
+.f-ekran { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--karta);
+  border: 1px solid var(--linia); box-shadow: var(--cien); }
+.f-plotno { position: absolute; left: 0; top: 0; width: 400px; height: 300px; transform-origin: 0 0; color: var(--tusz); }
+.f-svg { position: absolute; left: 0; top: 0; width: 400px; height: 300px; overflow: visible; }
+.f-el { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
+.f-tekst { line-height: 1.2; text-align: center; }
+.f-tekst.serif { font-weight: 400; }
+.f-cz { display: inline-block; border-radius: 6px; padding: 0 2px; transition: background-color .3s; }
+.f-wyr { color: var(--zle); font-weight: 600; }
+.f-kafel { background: var(--karta); border: 1.5px solid var(--tusz); border-radius: 10px; padding: 3px 10px 4px; font-size: 20px; font-weight: 500;
+  box-shadow: 0 2px 0 var(--tusz); transition: background-color .3s; }
+.f-kafel.f-luka { background: transparent; border-style: dashed; box-shadow: none; color: var(--szary); letter-spacing: .05em; }
+.f-znak { font-size: 22px; font-weight: 600; padding: 0 1px; }
+.f-chip { padding: 3px 12px 4px; border-radius: 999px; background: var(--krem); }
+.f-chip.blisko, .f-kom.blisko, .blisko.f-kafel { background: var(--mietowy); }
+.f-chip.daleko, .f-kom.daleko, .daleko.f-kafel { background: var(--niebieski); }
+.f-el.swieci, .f-cz.swieci, .f-kom.swieci, .f-litera.swieci { background: var(--zolty); }
+.f-el.rozowe, .f-cz.rozowe, .f-kom.rozowe, .f-litera.rozowe { background: var(--rozowy); }
+.f-litera { height: 40px; display: grid; place-items: center; border-bottom: 2.5px solid var(--tusz); font-size: 25px; font-weight: 500; border-radius: 6px 6px 0 0; }
+.f-litera.f-lacznik { border-bottom-color: transparent; }
+.f-obraz { height: auto; pointer-events: none; }
+.f-skresl { height: 3px; background: var(--zle); border-radius: 2px; transform-origin: left center; }
+.f-dymek { white-space: normal; width: max-content; background: var(--karta); border: 1.5px solid var(--tusz); border-radius: 16px; padding: 8px 13px 9px; font-size: 18px; line-height: 1.3;
+  font-family: 'Libre Baskerville', Georgia, serif; text-align: left; box-shadow: 0 2px 0 var(--tusz); }
+.f-dymek.lewa { border-bottom-left-radius: 4px; }
+.f-dymek.prawa { border-bottom-right-radius: 4px; background: var(--krem); }
+.f-tabela { display: grid; gap: 5px; white-space: nowrap; }
+.f-kom { padding: 6px 9px; border-radius: 9px; background: var(--tlo); text-align: center; transition: background-color .3s; }
+.f-kom.en { font-family: 'Libre Baskerville', Georgia, serif; }
+.f-kom.maly { font-size: .82em; text-align: left; }
+.f-kom.nagl { background: transparent; color: var(--szary); font-size: .78em; display: grid; place-items: center; }
+.f-kom.pusta { background: transparent; }
+.f-kom.nagl.blisko { background: var(--mietowy); color: var(--tusz); border-radius: 999px; }
+.f-kom.nagl.daleko { background: var(--niebieski); color: var(--tusz); border-radius: 999px; }
+.f-kom.wyn { font-weight: 700; }
+.f-napis { min-height: 3.1em; text-align: center; font-size: 16px; line-height: 1.38; color: var(--tusz); padding: 0 4px; }
+.f-napis-pl { display: block; color: var(--szary); }
+.f-napis-en { display: block; font-size: 20px; margin-top: 3px; color: var(--tusz); }
+.f-sterowanie { display: flex; align-items: center; gap: 6px; }
+.f-btn { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--linia); background: var(--karta); color: var(--tusz);
+  display: grid; place-items: center; padding: 0; cursor: pointer; }
+.f-btn .ik svg { width: 19px; height: 19px; }
+.f-btn-graj { width: 48px; height: 48px; background: var(--tusz); color: var(--karta); border: 0; }
+.f-btn-graj .ik svg { width: 22px; height: 22px; }
+.f-kropki { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; }
+.f-kropka { width: 10px; height: 10px; border-radius: 5px; border: 0; padding: 0; background: var(--linia); cursor: pointer; transition: width .25s, background-color .25s; }
+.f-kropka.byla { background: var(--szary); }
+.f-kropka.akt { width: 24px; background: var(--tusz); }
+.f-nakladka { position: absolute; inset: 0; border: 0; padding: 16px; background: rgba(252, 250, 245, .8); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer; color: var(--tusz); font: inherit; }
+.f-duzy-graj { width: 74px; height: 74px; border-radius: 50%; background: var(--tusz); color: var(--karta); display: grid; place-items: center; box-shadow: var(--cien); }
+.f-duzy-graj .ik svg { width: 34px; height: 34px; margin-left: 4px; }
+.f-nakladka:active .f-duzy-graj { transform: scale(.95); }
+.f-nakl-txt { display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.f-nakl-txt b { font-size: 20px; font-weight: 400; }
+body[data-styl="dziecko"] .f-napis { font-size: 17px; }
+body[data-styl="dziecko"] .f-napis-en { font-size: 21px; }
+@media (prefers-reduced-motion: reduce) { .btn.puls { animation: none; } }

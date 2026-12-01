@@ -54,6 +54,12 @@ i zrób plik `tresci/en/pakiety/kartkowka-<data>-<profil>-<temat>.json` według 
 Potem `katalog` → `nagraj` (liczba znaków do zgody Wojtka) → commit + push. Zdjęcie nie trafia do repo.
 Wyniki dzieci: `stan.kartkowki` w `lingoza-dane/profile/<id>.json` — sprawdź je przed kolejnym zestawem i dołóż ćwiczeń z pomyłek.
 
+**Poprawa sprawdzianu / „wytłumacz jej to”** (Wojtek 2026-12-01): kartkówka w zakładce **Kartkówki** (u dzieci obok Lekcji, Gramatyki
+i Poza szkołą), blok = typ zadania ze sprawdzianu, a przed blokiem **film z wyjaśnieniem** (`film` w bloku, scenariusze w `js/filmy.js`,
+odtwarzacz `js/film.js`): krótko, po kolei, animacja rysowana kodem, polska lektorka (`kinga`) + zdania EN (`alice`). Pozycje z błędów
+w `zawsze`. Nagrywanie tylko swojego: `node narzedzia/lingoza.mjs nagraj --tak --tylko <id-kartkówki>,filmy`.
+Wzór: `tresci/en/pakiety/kartkowka-2026-12-01-aniela-poprawa-u2.json`.
+
 ## Zasady wyglądu (ustalone z Wojtkiem — obowiązują każdą sesję)
 
 Przy zmianach interfejsu trzymaj się tych reguł; nowe ekrany mają wyglądać jak istniejące, a nie wprowadzać własny styl.
